@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AuthProvider, useAuth } from '@/lib/auth-context';
 import { ROLE_LABELS } from '@/lib/constants';
+import { BrandLogo } from './BrandLogo';
 import {
   LayoutDashboard, FileText, PlusCircle, Bell, User, Settings,
   Users, Shield, Building2, ChevronLeft, ChevronRight,
@@ -92,9 +93,7 @@ function Sidebar() {
     <aside className={`desktop-sidebar hidden md:flex fixed left-0 top-0 bottom-0 z-40 flex-col bg-[var(--surface-container-low)] border-r border-[var(--glass-border)] transition-all duration-300 ${collapsed ? 'w-[72px]' : 'w-[260px]'}`}>
       {/* Header */}
       <div className="flex items-center gap-3 p-4 border-b border-[var(--glass-border)]">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(0,105,72,0.3)]">
-          <Building2 className="w-5 h-5 text-[var(--on-primary)]" />
-        </div>
+        <BrandLogo size="md" logoUrl={appConfig.logo_url} alt={webName} />
         {!collapsed && (
           <div className="overflow-hidden">
             <p className="text-sm font-bold text-[var(--on-surface)] truncate" style={{ fontFamily: 'var(--font-display)' }}>{webName}</p>
@@ -199,9 +198,7 @@ function MobileHeader() {
     <>
       <header className="md:hidden fixed top-0 left-0 right-0 z-50 h-14 bg-[var(--surface-container-low)]/90 backdrop-blur-xl border-b border-[var(--glass-border)] flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] flex items-center justify-center">
-            <Building2 className="w-4 h-4 text-[var(--on-primary)]" />
-          </div>
+          <BrandLogo size="xs" logoUrl={appConfig.logo_url} alt={webName} />
           <span className="text-sm font-bold" style={{ fontFamily: 'var(--font-display)' }}>{webName}</span>
         </div>
         <div className="flex items-center gap-2">

@@ -4,9 +4,10 @@ import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Building2, Mail, Loader2, ArrowLeft, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mail, Loader2, ArrowLeft, CheckCircle, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn, validateEmail } from '@/lib/utils';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -44,9 +45,9 @@ export default function ForgotPasswordPage() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--secondary)] rounded-full mix-blend-screen filter blur-[150px] opacity-10 animate-float pointer-events-none" />
       <div className="w-full max-w-md relative z-10 animate-fade-in-up">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] rounded-2xl mb-6 shadow-[0_0_30px_rgba(0,105,72,0.3)]">
-            <Building2 className="w-8 h-8 text-[var(--on-primary)]" />
-          </div>
+          <Link href="/" className="inline-block mb-6 group">
+            <BrandLogo size="lg" className="group-hover:scale-105 transition-transform duration-300" />
+          </Link>
           <h1 className="text-3xl font-extrabold tracking-tight mb-2 text-[var(--on-surface)]" style={{ fontFamily: 'var(--font-display)' }}>Reset Password</h1>
           <p className="text-base text-[var(--on-surface-variant)] font-medium">Enter your email to receive a reset link</p>
         </div>

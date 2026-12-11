@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, Building2 } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './ThemeToggle';
+import { BrandLogo } from './BrandLogo';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -23,9 +24,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3 group relative">
             <div className="absolute inset-0 bg-[var(--primary)] blur-xl opacity-20 group-hover:opacity-40 transition-opacity rounded-full"></div>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] flex items-center justify-center shadow-lg shadow-[rgba(0,105,72,0.3)] relative z-10 transition-transform group-hover:scale-105">
-              <Building2 className="w-5 h-5 text-[var(--on-primary)]" />
-            </div>
+            <BrandLogo size="md" className="relative z-10 transition-transform group-hover:scale-105" />
             <div className="flex flex-col relative z-10">
               <span className="text-xl font-bold text-[var(--on-surface)] tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
                 Civic Connect

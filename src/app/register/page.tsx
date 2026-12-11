@@ -5,10 +5,11 @@ import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Building2, Eye, EyeOff, Shield, Loader2, Check, X, ArrowRight, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, Shield, Loader2, Check, X, ArrowRight, AlertCircle } from 'lucide-react';
 import { cn, validatePhone, validateEmail, validateName } from '@/lib/utils';
 import { toast } from 'sonner';
 import { ThemeToggle } from '@/components/layout/DashboardShell';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 function getPasswordStrength(pw: string): { score: number; label: string; color: string } {
   let score = 0;
@@ -150,8 +151,8 @@ export default function RegisterPage() {
 
       <div className="w-full max-w-md relative z-10 animate-fade-in-up">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] rounded-2xl mb-6 shadow-[0_0_30px_rgba(0,105,72,0.3)] hover:scale-105 transition-transform duration-300 group">
-            <Building2 className="w-8 h-8 text-[var(--on-primary)] group-hover:-rotate-3 transition-transform duration-300" />
+          <Link href="/" className="inline-block mb-6 group">
+            <BrandLogo size="lg" className="group-hover:scale-105 transition-transform duration-300" />
           </Link>
           <h1 className="text-3xl font-extrabold tracking-tight mb-2 text-[var(--on-surface)]" style={{ fontFamily: 'var(--font-display)' }}>Create Account</h1>
           <p className="text-base text-[var(--on-surface-variant)] font-medium">Join Civic Connect — Bhatkal Taluk</p>

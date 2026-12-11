@@ -14,6 +14,7 @@ import { UserRole } from '@/lib/types';
 import { ROLE_LABELS } from '@/lib/constants';
 import { toast } from 'sonner';
 import { ThemeToggle } from './ThemeToggle';
+import { BrandLogo } from './BrandLogo';
 
 interface SidebarProps {
   userRole: UserRole;
@@ -92,9 +93,7 @@ export function Sidebar({ userRole, userName }: SidebarProps) {
       <div className="p-6 border-b border-[var(--outline-variant)] relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--glass-bg-hover)] to-transparent opacity-50 pointer-events-none"></div>
         <Link href="/" className="flex items-center gap-3 relative z-10 group">
-          <div className="w-10 h-10 bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(0,105,72,0.3)] transition-transform group-hover:scale-105">
-            <Building2 className="w-5 h-5 text-[var(--on-primary)]" />
-          </div>
+          <BrandLogo size="md" className="transition-transform group-hover:scale-105" />
           <div>
             <span className="text-lg font-extrabold text-[var(--on-surface)] tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
               Civic Connect

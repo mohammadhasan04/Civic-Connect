@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Building2, Shield, MapPin, Clock, BarChart3, ChevronRight, Star, Zap } from 'lucide-react';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 export default function HomePage() {
   return (
@@ -8,9 +9,7 @@ export default function HomePage() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--background)]/80 backdrop-blur-xl border-b border-[var(--glass-border)]">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-container)] flex items-center justify-center shadow-[0_0_15px_rgba(0,105,72,0.3)]">
-              <Building2 className="w-5 h-5 text-[var(--on-primary)]" />
-            </div>
+            <BrandLogo size="sm" />
             <span className="text-lg font-bold" style={{ fontFamily: 'var(--font-display)' }}>Civic Connect</span>
           </div>
           <div className="flex items-center gap-3">
@@ -101,7 +100,7 @@ export default function HomePage() {
       <footer className="py-8 px-4 border-t border-[var(--glass-border)]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-[var(--primary)]" />
+            <BrandLogo size="xs" plain />
             <span className="text-sm font-bold">Bhatkal Civic Connect</span>
           </div>
           <p className="text-xs text-[var(--outline)]">&copy; {new Date().getFullYear()} Bhatkal Taluk Administration. All rights reserved.</p>
